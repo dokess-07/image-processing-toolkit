@@ -16,3 +16,4 @@ packages = ["image_processing"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
