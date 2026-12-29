@@ -5,7 +5,7 @@
 ![MATLAB](https://img.shields.io/badge/MATLAB-compatible-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-Basic digital image processing implemented **from scratch** in two languages — **Python (NumPy)** and **MATLAB** — with the same set of operations in each, so the two approaches can be compared side by side.
+Basic digital image processing implemented **from scratch** in **Python (NumPy + Matplotlib)** and **MATLAB**, with matching functions so the two approaches can be compared side by side.
 
 Mini-project by **API2 – Groupe 4**, **ENSA Khouribga**, supervised by **Pr. ABOUTABIT**.
 
@@ -44,6 +44,8 @@ Mini-project by **API2 – Groupe 4**, **ENSA Khouribga**, supervised by **Pr. A
 
 ### Python
 
+Requires Python 3.9 or newer.
+
 ```bash
 git clone https://github.com/dokess-07/image-processing-toolkit.git
 cd image-processing-toolkit
@@ -55,6 +57,12 @@ pip install -r requirements.txt
 python examples/demo.py --show   # run the demo
 ```
 
+The demo saves a comparison figure to `assets/demo_results.png`, replacing the bundled one. To use your own image or output path:
+
+```bash
+python examples/demo.py path/to/image.png --output results.png
+```
+
 Use it in your own code:
 
 ```python
@@ -64,6 +72,8 @@ img = load_image("assets/sample.png")[..., :3]
 show_image(to_grayscale(img))
 show_image(invert(img))
 ```
+
+`[..., :3]` drops the alpha (transparency) channel, so it isn't inverted along with the colors. `luminance`, `contrast`, `depth`, `negative` and `checkerboard` work on 2D (grayscale or binary) images.
 
 ### MATLAB
 
@@ -77,7 +87,7 @@ Or call functions individually:
 
 ```matlab
 img = lectureImage('../assets/sample.png');
-imshow(symetrieV(img))
+imshow(uint8(grayscale(img)))
 ```
 
 ## 🧪 Tests
@@ -92,7 +102,7 @@ pytest
 | Operation | Python | MATLAB |
 |-----------|--------|--------|
 | Read image | `load_image` | `lectureImage` |
-| Display | `show_image` | `AfficheImage` |
+| Display (array / file path) | `show_image` | `AfficheImage` |
 | Save | `save_image` | `SaveImage` |
 | Black image | `black_image` | `image_Noir` |
 | White image | `white_image` | `image_blanche` |
@@ -109,9 +119,18 @@ pytest
 | Symmetry H / V | `flip_vertical_axis` / `flip_horizontal_axis` | `symetrieH` / `symetrieV` |
 | RGB → gray | `to_grayscale` | `grayscale` |
 
+## ⚠️ Known limitations
+
+- MATLAB `flipH`, `symetrieH` and `symetrieV` index the image with two subscripts, so they only give correct results for 2D images. On RGB input they return a distorted 2D matrix.
+- MATLAB `inverser` computes `255 - img`, so it expects 0–255 images, not floats in `[0, 1]`.
+
 ## 🔧 Notes on the code
 
-The algorithms are deliberately written with explicit loops (as required by the course exercises) rather than relying on library shortcuts. Compared with the original submission, this version also fixes a few bugs — see [CHANGELOG.md](CHANGELOG.md).
+Several algorithms are deliberately written with explicit loops (as required by the course exercises); others, such as the symmetries and stacking, use array slicing or concatenation. Compared with the original submission, this version also fixes a few bugs — see [CHANGELOG.md](CHANGELOG.md).
+
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 👥 Authors
 
